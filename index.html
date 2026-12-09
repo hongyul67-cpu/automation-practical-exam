@@ -645,7 +645,7 @@ function renderRank(){
     return `<div class="tier-row${isCur?' cur':''}" style="border-left:5px solid ${t.c}">
       <div class="tier-ic">${t.icon}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-weight:800;color:${achieved?t.c:'var(--sub)'}">${esc(t.name)}${t.div>1?` <span class="sub" style="font-size:11px;font-weight:600">${t.div}단계</span>`:''}</div>
+        <div style="font-weight:800;color:${achieved?'color-mix(in srgb,'+t.c+' 55%,#1c2430)':'var(--sub)'}">${esc(t.name)}${t.div>1?` <span class="sub" style="font-size:11px;font-weight:600">${t.div}단계</span>`:''}</div>
         <div class="sub" style="font-size:12px">${t.min} RP 이상</div>
       </div>
       <div style="font-size:12px;text-align:right;white-space:nowrap">${isCur?'<b style="color:var(--amber)">● 현재</b>':achieved?'<span style="color:var(--green)">✔ 달성</span>':'<span class="sub">'+need+' RP 남음</span>'}</div>
