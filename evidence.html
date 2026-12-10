@@ -15,6 +15,7 @@ label[for=reason]{display:block;font-weight:bold;margin-top:1rem}textarea{width:
 .pin.a::before,.pin.b::after{position:absolute;line-height:1;background:white;font-weight:bold;padding:1px}
 .pin.a::before{content:"A";right:100%;top:0}.pin.b::after{content:"B";left:100%;bottom:0}
 #comparison p{overflow-wrap:anywhere;margin:.4rem 0}
+.submission{margin-top:1rem;border-top:1px solid #afbdc2}.submission fieldset{display:flex;flex-wrap:wrap;gap:.65rem;margin:.5rem 0;border:1px solid #afbdc2}.submission label{display:grid;gap:.2rem}.submission input{font:inherit;padding:.35rem;width:8rem;max-width:100%}
 @media print{.pin.b{width:6.5mm;height:6.5mm;border:1.5pt dashed black}.pin.a{border-color:black}.pair .written{display:none}.pair #comparison .space{min-height:11mm;border-bottom:1px solid}.pair p{margin:2mm 0}}
 </style></head><body><main>
 <h1>도면 해독 · 근거 표시 기록지</h1><p id="title"></p><p class="paper">반 __________　번호 ______　이름 __________________</p>
@@ -30,13 +31,19 @@ label[for=reason]{display:block;font-weight:bold;margin-top:1rem}textarea{width:
 <section id="comparison" hidden><p><b>A · 원 표시</b>　<span id="answerA"></span></p><p><b>B · 네모 표시</b>　<span id="answerB"></span></p>
 <label for="joint"><b>함께 비교하기</b> · 두 사람이 읽은 기호와 설명은 어떻게 같거나 다른가요?</label>
 <textarea id="joint" maxlength="160" placeholder="함께 확인한 근거나 남은 의견 차이를 적으세요."></textarea><p id="jointPrint" class="paper space"></p>
-<div class="controls screen"><button id="editA">A 답 수정</button><button id="editB">B 답 수정</button><button id="restart">새 짝으로 다시 시작</button></div></section>
+<div class="controls screen"><button id="editA">A 답 수정</button><button id="editB">B 답 수정</button><button id="restart">새 짝으로 다시 시작</button></div>
+<form class="submission screen" id="submission">
+<h2>짝 답안 파일 제출</h2><p>두 사람의 답을 한 파일에 담습니다. A가 대표로 저장한 뒤 선생님이 안내한 곳에 파일을 제출하세요.</p>
+<fieldset><legend>A · 대표 제출자</legend><label>반<input id="clsA" maxlength="20" required></label><label>번호<input id="numA" maxlength="10" inputmode="numeric" required></label><label>이름<input id="nameA" maxlength="30" required></label></fieldset>
+<fieldset><legend>B · 함께한 학생</legend><label>반<input id="clsB" maxlength="20" required></label><label>번호<input id="numB" maxlength="10" inputmode="numeric" required></label><label>이름<input id="nameB" maxlength="30" required></label></fieldset>
+<div class="controls"><button type="submit">짝 답안 파일 저장</button><a target="_blank" rel="noopener" href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html">교사용 파일 채점</a></div><p id="fileStatus" role="status"></p></form></section>
 <p class="screen" id="singleTip">종이에 직접 표시할 때는 빈 상태로 인쇄하세요. 작성 내용은 이 창에서만 유지됩니다.</p>
 </main><script>
 const el=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const id=query.get('id')||'01';
 const pair=query.get('mode')==='pair';
+let submissionId;
 let student=0, editing=false, imageReady=false;
 const answers=[];
 el('title').textContent='도면 '+id+'　'+(query.get('name')||'');
@@ -105,10 +112,44 @@ if(pair){
   };
   el('editA').onclick=()=>{editing=true;phase(0)};
   el('editB').onclick=()=>{editing=true;phase(1)};
-  el('joint').oninput=()=>el('jointPrint').textContent=el('joint').value;
+  el('joint').oninput=()=>{el('jointPrint').textContent=el('joint').value;el('fileStatus').textContent=''};
+  el('submission').onsubmit=event=>{
+    event.preventDefault();
+    if(student!==2)return;
+    const joint=el('joint').value.trim();
+    if(!joint){el('fileStatus').textContent='함께 비교한 판단을 적으세요.';el('joint').focus();return}
+    const members=[];
+    for(const role of ['A','B']){
+      const member={};
+      for(const key of ['cls','num','name']){
+        const input=el(key+role);
+        member[key]=input.value.trim();
+        if(!member[key]){el('fileStatus').textContent=role+' 학생의 반·번호·이름을 확인하세요.';input.focus();return}
+      }
+      members.push(member);
+    }
+    if(members[0].cls===members[1].cls && members[0].num===members[1].num){
+      el('fileStatus').textContent='같은 반 학생은 서로 다른 번호를 입력하세요.';el('numB').focus();return;
+    }
+    const rows=members.map((member,i)=>{
+      const {point,reason}=answers[i];
+      return (i?'B · 네모':'A · 원')+' | 반 '+member.cls+' · 번호 '+member.num+' · 이름 '+member.name+
+        ' | 왼쪽에서 '+point.x.toFixed(1)+'%, 위에서 '+point.y.toFixed(1)+'% | '+reason;
+    });
+    submissionId??=crypto.randomUUID();
+    const data={type:'practice-answer-v1',tool:'drawing',id:submissionId,...members[0],
+      task:(el('title').textContent.trim()+' · '+el('question').textContent).slice(0,500),
+      answers:[...rows,'함께 비교한 판단 | '+joint],drawing:{id,points:answers.map(a=>({x:a.point.x,y:a.point.y}))}};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    const link=document.createElement('a');link.href=url;
+    link.download=('도면짝비교_'+id+'_'+data.cls+'_'+data.num+'_'+data.name).replace(/[\\/:*?"<>|]/g,'_')+'.json';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    el('fileStatus').textContent='파일 저장을 요청했습니다. 내려받은 JSON 파일 한 개를 선생님께 제출하세요.';
+  };
   el('restart').onclick=()=>{
     if(!confirm('두 사람의 표시와 이유를 지우고 새로 시작할까요?'))return;
-    answers.length=0;editing=false;el('joint').value='';el('jointPrint').textContent='';phase(0);
+    answers.length=0;editing=false;submissionId=undefined;el('submission').reset();el('fileStatus').textContent='';
+    el('joint').value='';el('jointPrint').textContent='';phase(0);
   };
   phase(0);
 }

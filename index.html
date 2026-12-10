@@ -340,7 +340,7 @@ function drawLearn(){
 function evidenceLink(id, name, question){
   const search=new URLSearchParams({id,name,q:question});
   const href='evidence.html?'+esc(search.toString());
-  return '<a class="btn" href="'+href+'" target="_blank" rel="noopener">도면에 근거 표시 · 학습지 인쇄</a> <a class="btn" href="'+href+'&amp;mode=pair" target="_blank" rel="noopener">짝과 근거 비교</a>';
+  return '<a class="btn" href="'+href+'" target="_blank" rel="noopener">도면에 근거 표시 · 학습지 인쇄</a> <a class="btn" href="'+href+'&amp;mode=pair" target="_blank" rel="noopener">짝과 근거 비교 · 답안 파일</a>';
 }
 let qState=null, sessStart=0;
 function renderQuiz(){
