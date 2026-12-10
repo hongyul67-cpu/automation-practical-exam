@@ -337,6 +337,10 @@ function drawLearn(){
 }
 
 /* ---------------- MODE 1 : QUIZ ---------------- */
+function evidenceLink(id, name, question){
+  const search=new URLSearchParams({id,name,q:question});
+  return '<a class="btn" href="evidence.html?'+esc(search.toString())+'" target="_blank" rel="noopener">도면에 근거 표시 · 학습지 인쇄</a>';
+}
 let qState=null, sessStart=0;
 function renderQuiz(){
   const pool=shuffle(quizPool());
@@ -353,6 +357,7 @@ function drawQuiz(){
       <img src="${IMG(q.did)}" alt="도면 ${q.did}"><span class="zoomhint">🔍 눌러서 확대</span>
     </div>
     <div class="q">${esc(q.q)}</div>
+    ${evidenceLink(q.did,q.dname,q.q)}
     <div class="choices" id="choices">
       ${choiceOrder(q).map(i=>`<button class="choice" data-i="${i}" onclick="answerQuiz(${i})">${esc(q.choices[i])}</button>`).join("")}
     </div>
@@ -715,7 +720,7 @@ function drawTask(){
     </div>
     <div class="progress"><i style="width:${(s.i)/s.items.length*100}%"></i></div>`;
   const imgbox=`<div class="imgbox" onclick="openLB('${IMG(s.id)}','${esc(s.id+" "+s.name)}')">
-      <img src="${IMG(s.id)}" alt="도면 ${s.id}"><span class="zoomhint">🔍 눌러서 확대</span></div>`;
+      <img src="${IMG(s.id)}" alt="도면 ${s.id}"><span class="zoomhint">🔍 눌러서 확대</span></div>${evidenceLink(s.id,s.name,it.kind==='quiz'?q.q:q.ask)}`;
   if(it.kind==='quiz'){
     app.innerHTML=head+`<div class="panel">${imgbox}
       <div class="q">${esc(q.q)}</div>
