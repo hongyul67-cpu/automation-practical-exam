@@ -17,8 +17,13 @@ label[for=reason]{display:block;font-weight:bold;margin-top:1rem}textarea{width:
 #comparison p{overflow-wrap:anywhere;margin:.4rem 0}
 .submission{margin-top:1rem;border-top:1px solid #afbdc2}.submission fieldset{display:flex;flex-wrap:wrap;gap:.65rem;margin:.5rem 0;border:1px solid #afbdc2}.submission label{display:grid;gap:.2rem}.submission input{font:inherit;padding:.35rem;width:8rem;max-width:100%}
 @media print{.pin.b{width:6.5mm;height:6.5mm;border:1.5pt dashed black}.pin.a{border-color:black}.pair .written{display:none}.pair #comparison .space{min-height:11mm;border-bottom:1px solid}.pair p{margin:2mm 0}}
+</style><style id="aw-styles">
+.aw-unit{background:#fff;color:#142d38;font:16px/1.55 "Malgun Gothic",sans-serif;margin:16px auto;padding:clamp(14px,3vw,25px);border:1px solid #bacfd8;border-radius:12px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;scroll-margin-top:12px}
+.aw-unit .aw-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.aw-unit a,.aw-unit button,.aw-screen{font:inherit;display:inline-block;font-weight:bold;text-decoration:underline;cursor:pointer;min-width:0;color:#074b6a;background:#eaf3f9;padding:6px 10px;border:1px solid #95baca;border-radius:7px;white-space:normal;max-width:100%}.aw-unit h2,.aw-unit h3,.aw-unit p{color:#132e3b;text-align:left;margin:8px 0}.aw-unit button:disabled{opacity:.72;cursor:default}.aw-unit table{border-collapse:collapse;width:100%;font-size:15px;table-layout:auto;min-width:0;color:#102b3c}.aw-unit td,.aw-unit th{color:#102b3c;padding:6px;background:white;white-space:normal;overflow-wrap:anywhere;text-align:left;border:1px solid #abc0c9}.aw-unit th{background:#eaf2f6}.aw-unit output{display:block;margin:10px 0;color:#164e46}.aw-unit .aw-ref{overflow-x:auto}.aw-unit summary{color:#194862;font-weight:700;cursor:pointer}
+@media print{.aw-unit,.aw-screen{display:none!important}}
 </style></head><body><main>
-<h1>도면 해독 · 근거 표시 기록지</h1><p id="title"></p><p class="paper">반 __________　번호 ______　이름 __________________</p>
+<h1>도면 해독 · 근거 표시 기록지</h1><section id="slides" class="aw-unit"><h2>설명 슬라이드</h2><div id="aw-deck" class="slide" aria-live="polite"><h3 id="aw-heading"></h3><p id="aw-text"></p><p id="aw-ask"></p></div><div class="aw-row"><button type="button" id="aw-back">이전 장</button><span id="aw-place"></span><button type="button" id="aw-next">다음 장</button><a href="#practice">이번 주 연습</a></div></section>
+<section id="worksheet" class="aw-unit"><h2>인쇄 학습지</h2><a id="aw-sheet"></a></section><section id="practice" class="aw-unit"><div id="aw-chooser" class="aw-row"></div><h2 id="aw-topic"></h2><p id="aw-info"></p><figure style="max-width:150mm;margin:0 auto"><svg viewBox="0 0 560 95" role="img" aria-label="가와 다 구멍은 같은 지시선, 가운데 나는 별도 표기"><g fill="none" stroke="#222" stroke-width="2"><rect x="25" y="30" width="460" height="56"/><circle cx="110" cy="58" r="19"/><circle cx="255" cy="58" r="13"/><circle cx="398" cy="58" r="19"/><path d="M96 44L66 20H393L408 42M267 54L306 44H349"/></g><g font-size="16" font-weight="bold"><text x="157" y="14">2-∅8 관통</text><text x="50" y="64">가</text><text x="213" y="64">나</text><text x="441" y="64">다</text><text x="300" y="63">∅6</text></g></svg></figure><div id="aw-ref" class="aw-ref"></div><p id="aw-method"></p><h3 id="aw-question"></h3><div class="aw-row" id="aw-choices"></div><output id="aw-feedback" aria-live="polite"></output><p id="aw-use"></p><div class="aw-row"><a id="aw-handout"></a><a id="aw-plus">쉬운 단계와 심화 보충지</a><a href="#assignment">파일 과제</a></div></section><div class="aw-screen" id="assignment">짝 과제 · 실제 도면에 두 사람이 차례로 근거를 표시하세요.</div><p id="title"></p><p class="paper">반 __________　번호 ______　이름 __________________</p>
 <p id="question" class="question"></p>
 <h2 id="turn" hidden tabindex="-1"></h2><p class="screen" id="help">판단에 쓴 치수선·기호·주서 한 곳을 누르세요. 다른 곳을 누르면 표시가 이동합니다. 키보드는 도면에 초점을 둔 뒤 방향키로 움직이세요.</p>
 <div class="controls screen"><label>도면 확대 <select id="zoom"><option value="100">100%</option><option value="175">175%</option><option value="250">250%</option></select></label>
@@ -154,4 +159,106 @@ if(pair){
   phase(0);
 }
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script type="application/json" id="automation-data">[{"w": 4, "m": 2, "name": "개인 도면 근거 메모", "topic": "지시선이 닿는 구멍 찾기", "ref": "구멍 위치도 D · 단위 mm, 가~다는 원의 위치. 길이는 그림에서 재지 않고 표기를 읽습니다.", "previous": "3주에 기호의 모양과 실제 뜻을 구분했습니다. 이번에는 기호와 지시선 끝을 짝짓습니다.", "example": "3-∅5 관통", "method": "앞의 3은 개수, ∅ 뒤의 5는 한 구멍의 지름 5 mm다. 끝까지 뚫린 구멍이 세 곳이라는 뜻이다.", "quiz": ["도면에서 ∅ 앞의 2는 무엇인가요?", "구멍 수", "반지름", "기호 앞과 뒤 숫자의 역할을 분리하세요."], "info": "읽는 자리|기호의 역할;지름 기호 앞|같은 구멍의 개수;지름 기호 뒤|구멍 하나의 지름;관통|부품을 끝까지 통과함", "use": "7번 → A 학생 1번 또는 B 학생 2번 「표시한 곳」의 이유 초안. 개인 메모는 6주에 짝과 대조합니다.", "explanation": "기호 앞은 개수, 뒤는 구멍 하나의 지름입니다. 위쪽 지시선을 가에서 다까지 손가락으로 따라가고 나의 별도 표기를 구분하세요.", "ask": "나의 지시선은 어디에서 끝나나요?"}, {"w": 5, "m": 2, "name": "짝의 도면 표시 비교표", "topic": "두 표시가 가리키는 형상 비교", "ref": "짝 비교 E · 가~다는 위 도면의 위치. 원은 A, 네모는 B가 표시한 자리입니다.", "previous": "4주의 가·다 지름과 가운데 구멍 나의 지름을 가져옵니다.", "example": "표시가 다른 두 홈 대조", "method": "왼쪽과 오른쪽 홈에 모두 폭 6이 적혀 있다. 위치는 다르지만 두 설명 모두 폭 6이면 읽은 치수는 같다.", "quiz": ["위치가 다르면 반드시 읽은 치수도 다른가요?", "아니다", "항상 다르다", "두 지시선이 공유하는 표기를 찾으세요."], "info": "짝|A의 원|B의 네모;①|가|다;②|가|나;③|다|다", "use": "5~7번 → 1번 A의 원과 2번 B의 네모 설명. 각자 먼저 적고 비교표는 다음 주에 가져갑니다.", "explanation": "A는 원, B는 네모로 각자 먼저 표시합니다. 같은 기호라도 닿는 구멍은 다를 수 있습니다. 각자 설명을 적고 함께 비교하세요.", "ask": "위치가 달라도 같은 표기를 인용한 짝은 누구인가요?"}, {"w": 6, "m": 2, "name": "두 표시·이유와 공동 판단 파일", "topic": "짝의 다른 근거를 한 문장으로 정리하기", "ref": "판독 기록 F · 수업용 비교도. 파일 과제에서는 화면의 도면 01에서 지시선을 다시 찾습니다.", "previous": "5주 비교표에서 서로 다른 구멍을 표시한 사례를 하나 고릅니다.", "example": "잘못 읽은 지름 고치기", "method": "∅10을 반지름 10이라고 적었다. ∅는 지름이므로 지름 10 mm, 반지름은 10÷2=5 mm로 고친다.", "quiz": ["기호 ∅12의 반지름은 얼마인가요?", "6 mm", "12 mm", "지름과 반지름의 관계를 적용하세요."], "info": "기록자|표시 위치|처음 읽은 설명;A|가|지름 8 mm인 구멍;B|나|왼쪽과 같은 지름;검토자|다|반지름 8 mm라고 추정함", "use": "5~7번 → 3번 「함께 비교한 판단」. A·B의 두 표시와 이유를 확인하고 대표가 한 파일로 냅니다.", "explanation": "표시 위치와 읽은 기호를 따로 비교합니다. 서로의 판단을 유지하거나 바꿀 때 도면에서 다시 찾은 기호를 인용하세요.", "ask": "두 학생이 합의한 설명을 어느 두 곳에서 확인할 수 있나요?"}]</script><script>
+(() => {
+  const rows = JSON.parse(document.getElementById('automation-data').textContent);
+  const byId = id => document.getElementById(id);
+  const selected = Number(new URLSearchParams(location.search).get('w'));
+  const current = rows.find(row => row.w === selected) || rows[0];
+  const practice = byId('practice');
+  const learner = byId('aw-chooser');
+  const extraDeck = byId('aw-deck');
+  let index = rows.indexOf(current);
+  function make(tag, text) {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    return item;
+  }
+  function chooseWeek(row) {
+    const u = new URL(location.href);
+    u.searchParams.set('w', row.w);
+    u.hash = 'slides';
+    return u.href;
+  }
+  function show(row) {
+    const table = document.createElement('table');
+    row.info.split(';').forEach((part, i) => {
+      const tr = table.insertRow();
+      for (const t of part.split('|')) tr.append(make(i ? 'td' : 'th', t));
+    });
+    byId('aw-ref').replaceChildren(table);
+    byId('aw-info').textContent = row.ref;
+    byId('aw-topic').textContent = row.w + '주 · ' + row.name;
+    byId('aw-method').textContent = row.example + ' · ' + row.method;
+    byId('aw-question').textContent = row.quiz[0];
+    byId('aw-use').textContent = '유인물 ' + row.use.replace('→','→ 파일 과제');
+    byId('aw-handout').href = 'handout/w' + String(row.w).padStart(2, '0') + '.html';
+    byId('aw-handout').textContent = row.w + '주 유인물';
+    byId('aw-plus').href = 'handout/m' + row.m + '-plus.html';
+    const answers = byId('aw-choices');
+    answers.replaceChildren();
+    const history = row.attempt;
+    byId('aw-feedback').textContent = history || '';
+    for (const n of row.w % 2 ? [2,1] : [1,2]) {
+      const button = make('button', row.quiz[n]);
+      button.type = 'button';
+      button.disabled = Boolean(history);
+      button.onclick = () => {
+        row.attempt = n === 1 ? '맞았습니다. ' + row.quiz[3] : '다시 살펴보세요. ' + row.quiz[3] + ' 자료와 대조할 답 · ' + row.quiz[1];
+        byId('aw-feedback').textContent = row.attempt;
+        for (const choice of answers.children) choice.disabled = true;
+      };
+      answers.append(button);
+    }
+    if (extraDeck) {
+      byId('aw-heading').textContent = row.w + '주 · ' + row.topic;
+      byId('aw-text').textContent = row.previous + ' ' + row.explanation;
+      byId('aw-ask').textContent = row.ask;
+      byId('aw-place').textContent = (index + 1) + ' / ' + rows.length;
+      byId('aw-back').disabled = index === 0;
+      byId('aw-next').disabled = index === rows.length - 1;
+      byId('aw-sheet').href = byId('aw-handout').href;
+      byId('aw-sheet').textContent = row.w + '주 학습지 · ' + row.name;
+    }
+  }
+  for (const row of rows) {
+    const a = make('a', row.w + '주');
+    a.href = chooseWeek(row);
+    a.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const selectedUrl = new URL(a.href);
+      history.replaceState(null, '', selectedUrl);
+      index = rows.indexOf(row);
+      if (!extraDeck) {
+        const source = byId('heading');
+        const direction = parseInt(source.textContent, 10) > row.w ? 'prev' : 'next';
+        for (let i=0; i<10 && !source.textContent.startsWith(row.w+'주') && !byId(direction).disabled; i++) byId(direction).click();
+      }
+      show(row);
+      byId('slides').scrollIntoView();
+    };
+    learner.append(a);
+  }
+  if (extraDeck) {
+    byId('aw-next').onclick = () => {index++;show(rows[index]);};
+    byId('aw-back').onclick = () => {index--;show(rows[index]);};
+  } else {
+    const sync = () => {
+      const week = parseInt(byId('heading').textContent, 10);
+      const row = rows.find(x => x.w === week);
+      if (row) show(row);
+    };
+    byId('prev').addEventListener('click', sync);
+    byId('next').addEventListener('click', sync);
+    const anchor = make('a','주차별 자료·연습 열기');
+    anchor.href = '#practice';
+    anchor.className = 'aw-screen';
+    byId('worksheet').prepend(anchor);
+  }
+  show(current);
+  if (location.hash === '#practice') requestAnimationFrame(()=>practice.scrollIntoView());
+})();
+
+</script>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
