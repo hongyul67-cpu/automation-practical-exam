@@ -1025,7 +1025,49 @@ function openBoard(){
   if(!window.BoardPro || !(window.LESSON || []).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
+  // 원래 설명 장의 그림·발문은 전자칠판의 '이 장의 활동지'가 가져온다.
+  const materials={
+  "1": [
+    "표제란, 투상법 기호, 도면의 읽는 방향을 각자 짚어 본다."
+  ],
+  "2": [
+    "화살표·절단선·뷰 이름을 따라 어느 방향에서 본 모습인지 설명한다."
+  ],
+  "3": [
+    "개수, 지름, 깊이를 서로 다른 정보로 읽고 지시선의 끝을 찾는다.",
+    "다른 도면에서 구멍 지시선 찾기",
+    "evidence.html?part=1#slides"
+  ],
+  "4": [
+    "허용 범위를 정한 표기와 명목 치수를 나누어 어느 값을 검사할지 확인한다."
+  ],
+  "5": [
+    "치수의 기준점과 지시선 끝을 각각 짚고 그 사이에 표시된 값을 읽는다.",
+    "다른 도면의 두 위치 비교",
+    "evidence.html?part=2#slides"
+  ],
+  "6": [
+    "같은 부품을 도면의 표제란이나 물품표에서 찾아 그 역할을 설명한다."
+  ],
+  "7": [
+    "도면 형상, 치수, 제출 요구를 차례로 대조한 뒤 검도할 항목을 하나 남긴다."
+  ],
+  "시작": [
+    "표제란으로 부품 이름과 척도를 먼저 읽고 도면에서 근거 위치를 찾는다."
+  ],
+  "마무리": [
+    "짝이 고른 위치와 그 위치를 설명하는 기호가 한 쌍인지 확인한다."
+  ]
+};
+  function classMaterials(slide) {
+    const row=materials[(slide.u.match(/^\d+/)||[slide.u])[0]];
+    if (!row) return [];
+    const out=[{label:'단원 보충',note:row[0]}];
+    if (row[1]) out.push({label:'다음 적용 · '+row[1],url:new URL(row[2],location.href).href});
+    return out;
+  }
   var ALL = build(), units = [];
+  ALL.forEach(slide=>{slide.materials=classMaterials(slide);});
   ALL.forEach(function(s){ if(units.indexOf(s.u) < 0) units.push(s.u); });
 
   var menu = units.map(function(u){
