@@ -1091,6 +1091,8 @@ function openBoard(){
 }
 
 window.openBoard = openBoard;
+const linked = new URLSearchParams(location.search);
+if (linked.has('bp-slide') || linked.has('bp-sheet')) openBoard();
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
