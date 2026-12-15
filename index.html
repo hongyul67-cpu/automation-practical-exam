@@ -5,7 +5,7 @@
 <!-- 수업용 「모두 같은 문제」 — ?fix=1 로 열면 문제·보기 순서가 고정됩니다 -->
 <script src="https://hongyul67-cpu.github.io/links/fixorder.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>자동화설비기능사 실기 · 공개도면 문제 게임</title>
+<title>실기 도면 해독 · 자동화설비기능사</title>
 <style>
   :root{
     --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --border:#e8ebf2;
@@ -188,6 +188,35 @@ body:has(#lb.show)>:is(.tr-btn,#bb-btn,#ck-btn,#rb-btn){visibility:hidden!import
  }
  html.ck-on body>button#ck-btn{display:none}
 }
+/* 도면 과제 제목과 숫자·단위가 좁은 화면에서도 읽히도록 한다. */
+.draw-short{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:14px 0 20px}
+.draw-short label,.draw-short a{grid-column:1/-1;font-weight:700}
+.draw-short select{min-width:0;width:100%;border:1px solid #98b9cb;background:white;color:#173446;font-size:16px;padding:8px;border-radius:10px;min-height:44px}
+.draw-short a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4;min-height:44px;word-break:keep-all}
+@media screen and (max-width:560px){
+ .top{gap:9px;align-items:stretch}
+ .top>div:first-child{flex-basis:100%;min-width:0}
+ .top .spacer{display:none}
+ .top .btn{white-space:normal;padding:8px 10px;flex:1 1 auto}
+ .top h1,.panel h2,.panel h3,.top .sub,.card .t,.card .d,.pill,.warn,.mode,.tt{word-break:keep-all;overflow-wrap:anywhere;line-height:1.48}
+ .top h1{font-size:clamp(21px,6.2vw,28px)}
+ .top .sub,.panel .sub,.card .d{font-size:14px}
+ .modegrid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .modegrid>*{min-width:0;text-align:left;min-height:48px;padding:10px}
+ .card,.panel,.taskcard,.choice,.isoopt,.taskcard .tt,.modegrid,.row,.row>*,.lr-fig{min-width:0;max-width:100%}
+ .panel,.card{padding:13px}
+ .answer-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .answer-row .numin{width:100%;min-width:0;font-size:20px}
+ .answer-row button{grid-column:1/-1;min-height:44px}
+ .isoopts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taskcard img{max-width:38%;height:auto}
+ .panel .row>.spacer{display:none}
+ .panel .row>#nextb{flex:1 0 100%}
+ .row button,.panel button,.btn{min-height:44px}
+ .lb .bar .sub{max-width:100%;text-align:center}
+ .lb .bar,.lb .bar .row{justify-content:center}
+ .zoomhint{position:static;display:block;text-align:center;margin-top:5px}
+}
 </style>
 </head>
 <body>
@@ -205,7 +234,7 @@ body:has(#lb.show)>:is(.tr-btn,#bb-btn,#ck-btn,#rb-btn){visibility:hidden!import
   <div class="canvas" id="lbcanvas"><img id="lbimg" src="" alt="" /></div>
 </div>
 
-<script src="data.js?v=20260826"></script>
+<script src="data.js?v=20261216"></script>
 <!-- 결과 수집 위젯: 교사가 공유링크에 ?rc=<Apps Script exec URL> 를 붙이면 제출 활성화 -->
 <script src="https://hongyul67-cpu.github.io/links/collector.js"
         data-tool="자동화설비 실기 도면게임"></script>
@@ -220,10 +249,31 @@ const IMG=id=>`images/${id}.png`;
 const ISO=id=>`images/iso/${id}.png`;
 const VIEWS=id=>`images/views/${id}.png`;
 
+// 예전 기본값이 그대로 남은 칸만 갱신하고, 선생님이 고친 문항은 보존한다.
+function refreshDefaults(saved){
+ const previous = [["01","quiz",2,3295702639],["01","dims",0,2595793025],["02","quiz",2,337331897],["02","dims",2,1479652957],["03","quiz",0,4095591090],["03","dims",1,4004629406],["03","dims",2,960470957],["04","quiz",0,215051891],["04","dims",0,359008060],["05","note",0,1131963916],["05","quiz",1,2842225675],["05","quiz",2,414312680],["05","dims",2,121963133],["06","quiz",1,1109183111],["06","dims",1,3160160765],["06","dims",2,1895699221],["06","dims",4,2724918941],["07","note",0,1226584046],["07","quiz",1,3551337812],["07","dims",2,937372827],["07","dims",4,4266898073],["08","note",0,762736093],["08","dims",0,2554853692],["08","dims",4,1293287634],["09","dims",3,3057972702],["10","dims",0,3880221877],["11","dims",0,2156068561],["12","dims",4,3222366573],["13","quiz",1,1058366643],["13","dims",2,4029391228],["14","note",0,4263504976],["14","dims",2,51736453],["15","dims",2,3588010801],["15","dims",4,2400289038],["16","quiz",2,2765296665],["17","quiz",0,4195894981],["17","quiz",2,740035574],["17","dims",0,497173943],["17","dims",1,655058495],["17","dims",2,2169430592],["18","quiz",1,2865994359],["18","dims",2,2298597257],["19","dims",2,1225757454],["19","dims",4,2572851455]];
+ function hash(obj){
+   const str=JSON.stringify(obj);
+   let h=2166136261;
+   for(let i=0;i<str.length;i++) h=Math.imul(h^str.charCodeAt(i),16777619);
+   return h>>>0;
+ }
+ for(const [id,key,j,old] of previous){
+   const item=saved.find(v=>v&&v.id===id);
+   const base=window.DEFAULT_DRAWINGS.find(v=>v.id===id);
+   if(!item||!base)continue;
+   if(key==='note'){
+     if(typeof item.note==='string'&&hash(item.note)===old)item.note=base.note;
+   }else if(item[key]?.[j]&&base[key]?.[j]&&hash(item[key][j])===old){
+     item[key][j]=JSON.parse(JSON.stringify(base[key][j]));
+   }
+ }
+ return saved;
+}
 function loadData(){
   try{
     const raw=localStorage.getItem(LS_KEY);
-    if(raw){const d=JSON.parse(raw); if(Array.isArray(d)&&d.length)return d;}
+    if(raw){const d=JSON.parse(raw); if(Array.isArray(d)&&d.length)return refreshDefaults(d);}
   }catch(e){}
   return JSON.parse(JSON.stringify(window.DEFAULT_DRAWINGS));
 }
@@ -266,13 +316,19 @@ function renderHome(){
   const nQ=quizPool().length, nD=dimPool().length, nDraw=DATA.length;
   app.innerHTML=`
   <div class="top">
-    <div><div class="brand">AUTOMATION EQUIPMENT · PRACTICAL</div>
-    <h1>공개도면 문제 게임</h1>
-    <div class="sub">자동화설비기능사 실기 대비 · 도면 읽기 훈련</div></div>
+    <div><div class="brand">자동화설비기능사</div>
+    <h1>실기 도면 해독</h1>
+    <div class="sub">수업 도면 20장 · 기호와 치수 읽기</div></div>
     <div class="spacer"></div>
-    <button class="btn ghost" type="button" onclick="openBoard()">📽️ 수업 슬라이드 열기</button>
+    <button class="btn ghost" type="button" onclick="openBoard()">📽️ 수업 슬라이드</button>
     <button class="btn ghost" onclick="go('edit')">⚙ 문제 편집</button>
   </div>
+  <nav class="draw-short" aria-label="도면 바로가기">
+    <label for="draw-select">도면별 과제 바로가기</label>
+    <select id="draw-select">${DATA.map(d=>`<option value="${esc(d.id)}">${esc(d.id)} · ${esc(d.name)}</option>`).join("")}</select>
+    <button class="btn cyan" onclick="startTask($('draw-select').value)">열기</button>
+    <a class="btn" href="evidence.html?part=1#slides">지시선 읽기 · 짝 활동과 인쇄물</a>
+  </nav>
   <div class="row" style="margin-bottom:12px">
     <span class="pill">도면 ${nDraw}장</span>
     <span class="pill">해독 문제 ${nQ}개</span>
@@ -286,10 +342,10 @@ function renderHome(){
       <div class="d">도면에 나오는 선·기호·치수를 <b>그림과 함께</b> 넘겨 보며 익힌다. 정답을 다 보여 주니 맞힐 필요 없다.</div></button>
     <button class="card" onclick="go('quiz')">
       <div class="ic">📐</div><div class="t">① 도면 해독 퀴즈</div>
-      <div class="d">실제 공개도면을 보고 기호·구멍 개수·주서를 4지선다로 푼다.</div></button>
+      <div class="d">수업 도면을 보고 기호·구멍 개수·주서를 4지선다로 푼다.</div></button>
     <button class="card" onclick="go('match')">
-      <div class="ic">🧊</div><div class="t">② 3면도 ↔ 3D 매칭</div>
-      <div class="d">정면·평면·측면도를 보고 알맞은 등각투상(3D) 형상을 고른다.</div></button>
+      <div class="ic">🧊</div><div class="t">② 투상도 ↔ 3D 매칭</div>
+      <div class="d">주어진 투상도를 보고 알맞은 등각투상(3D) 형상을 고른다.</div></button>
     <button class="card" onclick="go('dim')">
       <div class="ic">🔢</div><div class="t">③ 모델링 치수 찾기</div>
       <div class="d">도면에서 찾아 읽는 <b>기본</b>과 적힌 값으로 계산하는 <b>응용</b>을 골라, 원하는 문항 수만큼 풀고 제출한다.</div></button>
@@ -300,7 +356,7 @@ function renderHome(){
       <div class="ic">✏️</div><div class="t">문제 편집 · 추가</div>
       <div class="d">선생님용. 문제·정답 수정, 도면 추가, JSON 내보내기/불러오기.</div></button>
   </div>
-  <div class="warn">💡 도면 이미지를 누르면 크게 확대해서 볼 수 있어요. 초안 문제이니 편집 화면에서 검수·보완하세요.</div>`;
+  <div class="warn">💡 도면 이미지를 누르면 크게 확대해서 볼 수 있어요. 수업 도면 번호 기준입니다. 04·05는 큐넷 2025.10.01 등각도의 05·04에 해당합니다.</div>`;
 }
 
 /* ---------------- 📖 배우기 (2026-09-30 그림08) ----------------
@@ -410,7 +466,7 @@ function answerQuiz(i){
     if(bi===q.answer)b.classList.add("correct");
     else if(bi===i)b.classList.add("wrong");
     else b.classList.add("dim");
-    b.style.pointerEvents="none";
+    b.disabled=true; b.style.pointerEvents="none";
   });
   const fb=$("fb");
   fb.className="feedback show "+(ok?"ok":"no");
@@ -426,25 +482,26 @@ function nextQuiz(){
 /* ---------------- MODE 3 : MATCH ---------------- */
 let mState=null;
 function renderMatch(){
-  if(DATA.length<4){app.innerHTML=header("3면도 ↔ 3D 매칭")+`<div class="panel">매칭에는 도면이 4장 이상 필요합니다.</div>`;return;}
-  mState={order:shuffle(DATA.map(d=>d.id)),i:0,correct:0,answered:false}; sessStart=Date.now();
+  const items=DATA.filter(d=>window.DEFAULT_DRAWINGS.some(x=>x.id===d.id));
+  if(items.length<4){app.innerHTML=header("투상도 ↔ 3D 매칭")+`<div class="panel">매칭에는 도면이 4장 이상 필요합니다.</div>`;return;}
+  mState={items,order:shuffle(items.map(d=>d.id)),i:0,correct:0,answered:false}; sessStart=Date.now();
   bumpTry("3D매칭");
   drawMatch();
 }
 function drawMatch(){
   const s=mState, id=s.order[s.i], d=DATA.find(x=>x.id===id);
-  const others=shuffle(DATA.filter(x=>x.id!==id)).slice(0,3).map(x=>x.id);
+  const others=shuffle(s.items.filter(x=>x.id!==id)).slice(0,3).map(x=>x.id);
   const opts=shuffle([id,...others]);
   s.correctId=id; s.opts=opts;
-  app.innerHTML=header("② 3면도 ↔ 3D 매칭",`이 도면(3면도)에 맞는 3D 형상은?`)+`
+  app.innerHTML=header("② 투상도 ↔ 3D 매칭",`이 도면(투상도)에 맞는 3D 형상은?`)+`
   <div class="panel">
-    <div class="imgbox" onclick="openLB('${VIEWS(id)}','${esc(id+" 3면도")}')">
-      <img src="${VIEWS(id)}" alt="3면도"><span class="zoomhint">🔍 눌러서 확대</span>
+    <div class="imgbox" onclick="openLB('${VIEWS(id)}','${esc(id+" 투상도")}')">
+      <img src="${VIEWS(id)}" alt="투상도"><span class="zoomhint">🔍 눌러서 확대</span>
     </div>
-    <div class="q">위 3면도와 일치하는 등각투상(3D) 형상을 고르세요.</div>
+    <div class="q">위 투상도와 일치하는 등각투상(3D) 형상을 고르세요.</div>
     <div class="isoopts" id="isoopts">
       ${opts.map(oid=>`<button class="isoopt" data-id="${oid}" onclick="answerMatch('${oid}')">
-        <img src="${ISO(oid)}" alt="3D"></button>`).join("")}
+        <img src="${ISO(oid)}" alt="등각도 보기 ${opts.indexOf(oid)+1}"></button>`).join("")}
     </div>
     <div class="feedback" id="fb"></div>
     <div class="row" style="margin-top:14px">
@@ -456,22 +513,44 @@ function drawMatch(){
     <div class="progress"><i style="width:${(s.i)/s.order.length*100}%"></i></div>
   </div>`;
 }
+const matchWhy=[
+  "윗판 구멍 두 개와 기둥 가운데 사각 홈을 함께 봅니다.",
+  "둥근 축 주위로 두 팔이 꺾이고 양쪽 팔에 장공이 있습니다.",
+  "벌어진 링과 밑판, 위쪽 조임 귀가 한 몸입니다.",
+  "경사진 지지부가 가로 원통을 받칩니다. 밑판 앞에 고정 구멍 두 개가 있습니다.",
+  "가운데 가로 원통과 아래의 세로 장공, 양쪽 팔이 보입니다.",
+  "바깥의 여섯 갈래와 키홈이 있는 중앙 보스가 보입니다.",
+  "한쪽은 곧은 장공, 다른 쪽은 굽은 장공입니다. 위쪽에는 원형 구멍이 하나 더 있습니다.",
+  "큰 눈과 작은 눈이 굽은 팔로 이어지고 안쪽에 리브가 있습니다.",
+  "볼트 구멍 네 개가 있는 원형 플랜지와 옆으로 나온 분기관이 있습니다.",
+  "밑판 위에 원통형 지지부 두 개가 나란히 있고 각각 리브가 있습니다.",
+  "세 꼭짓점의 볼트 구멍과 둥근 목 주위의 작은 나사 구멍 여섯 개를 대조합니다.",
+  "세 팔에 삼각형 빈 공간이 있고 가운데 구멍에 키홈이 있습니다.",
+  "한쪽의 두 작은 구멍과 반대편 큰 원통이 꺾인 팔로 이어집니다.",
+  "정사각 밑판과 사각 기둥 사이의 보강 리브, 중앙 단차 구멍을 봅니다.",
+  "원통 위쪽 두 귀의 옆 구멍과 아래 네 개의 고정용 돌기를 봅니다.",
+  "원통 뒤의 반원판과 그 위 곡선 홈, 아래 사각 밑판이 특징입니다.",
+  "기둥 위에 갈라진 링이 있고 밑판 한쪽에 반원 돌기가 있습니다.",
+  "가로 원통 양옆의 고정용 발 네 곳에 얕은 자리가 있습니다.",
+  "옆이 열린 원통, 위쪽 갈라진 고정부와 원통 옆 장공을 봅니다.",
+  "기다란 바닥판과 큰 고리가 굽은 팔로 이어지고 중간에 얇은 리브가 있습니다."
+];
 function answerMatch(oid){
   const s=mState; if(s.answered)return; s.answered=true;
   const ok=oid===s.correctId; if(ok)s.correct++;
   document.querySelectorAll("#isoopts .isoopt").forEach(b=>{
     if(b.dataset.id===s.correctId)b.classList.add("correct");
     else if(b.dataset.id===oid)b.classList.add("wrong");
-    b.style.pointerEvents="none";
+    b.disabled=true; b.style.pointerEvents="none";
   });
   const d=DATA.find(x=>x.id===s.correctId);
   const fb=$("fb");fb.className="feedback show "+(ok?"ok":"no");
-  fb.innerHTML=(ok?"✅ 정답! ":"❌ 오답. ")+`정답은 <b>도면 ${esc(d.id)} · ${esc(d.name)}</b> 입니다.`;
+  fb.innerHTML=(ok?"✅ 정답! ":"❌ 오답. ")+`정답은 <b>도면 ${esc(d.id)} · ${esc(d.name)}</b>입니다.<br>${esc(matchWhy[Number(d.id)-1]||"구멍과 모서리의 위치를 대조하세요.")}`;
   $("nextb").style.display="";
 }
 function nextMatch(){
   const s=mState;s.i++;s.answered=false;
-  if(s.i>=s.order.length){finishSession("② 3면도 ↔ 3D 매칭",s.correct,s.order.length,"match");return;}
+  if(s.i>=s.order.length){finishSession("② 투상도 ↔ 3D 매칭",s.correct,s.order.length,"match");return;}
   drawMatch();
 }
 
@@ -533,8 +612,8 @@ function dimInputHTML(q,fn){
   const badge = q.calc ? `<div class="row" style="margin-bottom:6px"><b class="tag">🧮 계산해서 구하기</b>
       <span class="sub" style="font-size:11.5px">도면에 적힌 값들로 계산해야 나오는 치수입니다.</span></div>` : "";
   return badge + `<div class="q">${esc(q.ask)}</div>
-    <div class="row">
-      <input class="numin mono" id="numin" type="number" inputmode="decimal" placeholder="?" autocomplete="off"
+    <div class="row answer-row">
+      <input class="numin mono" aria-label="치수 답" id="numin" type="number" step="any" inputmode="decimal" placeholder="?" autocomplete="off"
         onkeydown="if(event.key==='Enter')${fn}Check()">
       <span class="unit">${esc(q.unit||"mm")}</span>
       <button class="btn cyan" id="chk" onclick="${fn}Check()">확인 (한 번만)</button>
@@ -586,13 +665,13 @@ function drawDim(){
     </div>
     <div class="progress"><i style="width:${(s.i)/s.pool.length*100}%"></i></div>
   </div>`;
-  setTimeout(()=>$("numin")&&$("numin").focus(),50);
+  if(matchMedia("(min-width: 800px) and (pointer:fine)").matches) setTimeout(()=>$("numin")?.focus({preventScroll:true}),50);
 }
 function dimHint(){const s=dState; if(s.answered)return; if(!s.hinted){s.hinted=true;s.hintUsed++;} dimShowHint(s.pool[s.i]);}
 function dimCheck(){
   const s=dState; if(s.answered)return;
   const v=parseFloat($("numin").value);
-  if(isNaN(v)){toast("숫자를 먼저 입력하세요");return;}
+  if(!Number.isFinite(v)){toast("숫자를 먼저 입력하세요");return;}
   s.answered=true;
   if(dimGrade(s.pool[s.i],v,false))s.correct++;
 }
@@ -758,7 +837,7 @@ function drawTask(){
   }else{
     app.innerHTML=head+`<div class="panel">${imgbox}
       ${dimInputHTML(q,"task")}${foot}</div>`;
-    setTimeout(()=>$("numin")&&$("numin").focus(),50);
+    if(matchMedia("(min-width: 800px) and (pointer:fine)").matches) setTimeout(()=>$("numin")?.focus({preventScroll:true}),50);
   }
 }
 function answerTaskQuiz(i){
@@ -767,7 +846,7 @@ function answerTaskQuiz(i){
   document.querySelectorAll("#choices .choice").forEach(b=>{
     const bi=+b.dataset.i;
     if(bi===q.answer)b.classList.add("correct"); else if(bi===i)b.classList.add("wrong"); else b.classList.add("dim");
-    b.style.pointerEvents="none";
+    b.disabled=true; b.style.pointerEvents="none";
   });
   const fb=$("fb");fb.className="feedback show "+(ok?"ok":"no");
   fb.innerHTML=(ok?"✅ 정답! ":"❌ 오답. 정답: <b>"+esc(q.choices[q.answer])+"</b><br>")+esc(q.explain||"");
@@ -777,7 +856,7 @@ function taskHint(){const s=pState; if(s.answered)return; if(!s.hinted){s.hinted
 function taskCheck(){
   const s=pState; if(s.answered)return;
   const v=parseFloat($("numin").value);
-  if(isNaN(v)){toast("숫자를 먼저 입력하세요");return;}
+  if(!Number.isFinite(v)){toast("숫자를 먼저 입력하세요");return;}
   s.answered=true;
   if(dimGrade(s.items[s.i].data,v,false))s.correct++;
 }
@@ -981,7 +1060,7 @@ go('home');
      📖 배우기와 수업 슬라이드가 같은 그림을 쓴다 (2026-09-30 그림08) -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
 <script src="figs.js"></script>
-<script src="lesson.js"></script>
+<script src="lesson.js?v=20261216"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════
@@ -1031,7 +1110,7 @@ function build(){
     }
     var pts = (s.pts || []).slice();
     if(s.kind === 'title' && s.lead) pts.unshift('<b>' + esc(s.lead) + '</b>');
-    var sl = { u:s.s || '', t:s.t || '', pts:pts, img:s.img || '', cap:s.cap || '' };
+    var sl = { ask:s.ask, reviewReason:s.reviewReason, u:s.s || '', t:s.t || '', pts:pts, img:s.img || '', cap:s.cap || '' };
     if(s.kind === 'symbol' && s.sym)   sl._fig = symHtml(s.sym);
     if(s.kind === 'check'  && s.items) sl._fig = checkHtml(s.items);
     /* 그림(figs.js) — 📖 배우기와 같은 그림. 기호 카드가 있는 장은 그림 옆에 카드를 둔다 */
@@ -1111,7 +1190,7 @@ function openBoard(){
 
   BoardPro.open({
     title:'📽️ 도면 읽기 · 수업 슬라이드',
-    sub:'요점 → <b>퀴즈</b> → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.',
+    sub:'그림 설명 → <b>같이 복습하자</b> → 근거 순서입니다. 형성평가는 단원 뒤에서 따로 엽니다. 화면 어디든 바로 판서됩니다.',
     menu: menu,
     fig: function(s){ return s._fig || ''; }
   });
@@ -1119,7 +1198,7 @@ function openBoard(){
 
 window.openBoard = openBoard;
 const linked = new URLSearchParams(location.search);
-if (linked.has('bp-slide') || linked.has('bp-sheet')) openBoard();
+if (linked.has('bp-slide') || linked.has('bp-sheet') || linked.has('bp-order')) openBoard();
 })();
 </script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body>
