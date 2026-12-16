@@ -39,10 +39,21 @@ label[for=reason]{display:block;font-weight:bold;margin-top:1rem}textarea{width:
  .aw-unit svg{height:auto}
 }
 @media print{.aw-unit,.aw-screen{display:none!important}}
-</style></head><body><main>
+</style><style>
+#aw-deck #aw-ask{display:none}
+#slides .aw-revisit{margin:10px 0;line-height:1.65;overflow-wrap:anywhere}
+#slides .aw-revisit summary{font-weight:800;color:#163e64;background:#e8f1fb;border-radius:9px;padding:10px 13px;cursor:pointer}
+#slides .aw-revisit details summary{background:#e1f5eb;color:#155237}
+.aw-stage-source,.aw-stage-source table,#aw-ref table{width:100%;max-width:100%;overflow-wrap:anywhere}
+.aw-stage-source table,#aw-ref table{table-layout:fixed}
+.aw-stage-source th,.aw-stage-source td,#aw-ref th,#aw-ref td{white-space:normal;word-break:normal;overflow-wrap:anywhere}
+svg.hole-map{display:block;width:100%;height:auto}
+@media(max-width:560px){.aw-stage-source :is(th,td),#aw-ref :is(th,td){padding:5px 3px;font-size:14px}.aw-revisit summary{min-height:44px}}
+</style>
+</head><body><main>
 <h1>실기 도면 해독 · 근거 표시 기록지</h1>
 <nav class="screen quick" aria-label="활동 바로가기"><a href="#slides">설명</a><a href="#practice">연습</a><a href="#worksheet">학습지</a><a href="#title">도면 표시</a></nav><section id="slides" class="aw-unit"><h2>설명 슬라이드</h2><div id="aw-deck" class="slide" aria-live="polite"><h3 id="aw-heading"></h3><p id="aw-text"></p><p id="aw-ask"></p></div><div class="aw-row"><button type="button" id="aw-back">이전 장</button><span id="aw-place"></span><button type="button" id="aw-next">다음 장</button><a href="#practice">이번 주 연습</a></div></section>
-<section id="worksheet" class="aw-unit"><h2>인쇄 학습지</h2><a id="aw-sheet" target="_blank" rel="noopener"></a> <a id="aw-pair" target="_blank" rel="noopener"></a></section><section id="practice" class="aw-unit"><div id="aw-chooser" class="aw-row"></div><h2 id="aw-topic"></h2><p id="aw-info"></p><figure style="max-width:150mm;margin:0 auto"><svg viewBox="0 0 560 95" role="img" aria-label="가와 다 구멍은 같은 지시선, 가운데 나는 별도 표기"><g fill="none" stroke="#222" stroke-width="2"><rect x="25" y="30" width="460" height="56"/><circle cx="110" cy="58" r="19"/><circle cx="255" cy="58" r="13"/><circle cx="398" cy="58" r="19"/><path d="M96 44L66 20H393L408 42M267 54L306 44H349"/></g><g font-size="16" font-weight="bold"><text x="157" y="14">2-∅8 관통</text><text x="50" y="64">가</text><text x="213" y="64">나</text><text x="441" y="64">다</text><text x="300" y="63">∅6</text></g></svg></figure><div id="aw-ref" class="aw-ref"></div><p id="aw-method"></p><h3 id="aw-question"></h3><div class="aw-row" id="aw-choices"></div><output id="aw-feedback" aria-live="polite"></output><p id="aw-use"></p><div class="aw-row"><a id="aw-handout"></a><a id="aw-plus">쉬운 단계와 심화 보충지</a><a href="#assignment">파일 과제</a></div></section><div class="aw-screen" id="assignment">짝 과제 · 실제 도면에 두 사람이 차례로 근거를 표시하세요.</div><p id="title"></p><p class="paper">반 __________　번호 ______　이름 __________________</p>
+<section id="worksheet" class="aw-unit"><h2>인쇄 학습지</h2><a id="aw-sheet" target="_blank" rel="noopener"></a> <a id="aw-pair" target="_blank" rel="noopener"></a></section><section id="practice" class="aw-unit"><div id="aw-chooser" class="aw-row"></div><h2 id="aw-topic"></h2><p id="aw-info"></p><figure style="max-width:150mm;margin:0 auto"><svg class="hole-map" viewBox="15 -14 480 112" role="img" aria-label="구멍 위치도. 가와 다에는 2-∅8 관통 지시가 함께 닿고 나에는 ∅6 지시가 닿습니다."><g fill="none" stroke="#222" stroke-width="2"><rect x="25" y="30" width="460" height="56"/><circle cx="110" cy="58" r="19"/><circle cx="255" cy="58" r="13"/><circle cx="398" cy="58" r="19"/><path d="M96 45L66 20H393L408 42M267 54L306 44H349" stroke="#084772"/></g><path d="M96 45L84 40L89 35Z M408 42L398 34L404 30Z M267 54L277 47L279 55Z" fill="#084772"/><g font-size="22" font-weight="bold"><text x="157" y="14">2-∅8 관통</text><text x="50" y="64">가</text><text x="213" y="64">나</text><text x="441" y="64">다</text><text x="300" y="71">∅6</text></g></svg></figure><div id="aw-ref" class="aw-ref"></div><p id="aw-method"></p><h3 id="aw-question"></h3><div class="aw-row" id="aw-choices"></div><output id="aw-feedback" aria-live="polite"></output><p id="aw-use"></p><div class="aw-row"><a id="aw-handout"></a><a id="aw-plus">쉬운 단계와 심화 보충지</a><a href="#assignment">파일 과제</a></div></section><div class="aw-screen" id="assignment">짝 과제 · 실제 도면에 두 사람이 차례로 근거를 표시하세요.</div><p id="title"></p><p class="paper">반 __________　번호 ______　이름 __________________</p>
 <p id="question" class="question"></p>
 <h2 id="turn" hidden tabindex="-1"></h2><p class="screen" id="help">판단에 쓴 치수선·기호·주서 한 곳을 누르세요. 다른 곳을 누르면 표시가 이동합니다. 키보드는 도면에 초점을 둔 뒤 방향키로 움직이세요.</p>
 <div class="controls screen"><label>도면 확대 <select id="zoom"><option value="100">100%</option><option value="175">175%</option><option value="250">250%</option></select></label>
@@ -202,6 +213,17 @@ if(pair){
     u.hash = 'slides';
     return u.href;
   }
+  const source = make('div', '');
+  source.className = 'aw-stage-source';
+  extraDeck.after(source);
+  const review = make('details','');
+  review.className = 'aw-revisit';
+  source.after(review);
+  const reasons = {
+    4: '위쪽 2-∅8 관통은 가와 다 두 곳이 각각 지름 8 mm인 관통 구멍이라는 뜻입니다. 가운데 나의 별도 지시 ∅6은 지름 6 mm입니다. 앞의 2는 개수이고, ∅ 뒤의 숫자는 지름입니다.',
+    5: '①입니다. A가 표시한 가와 B가 표시한 다는 위치가 달라도 위쪽 2-∅8 관통을 함께 읽습니다. ②는 나의 ∅6이 다르고, ③은 두 사람이 모두 다를 골라 위치도 같습니다.',
+    6: '가는 ∅8이므로 지름 8 mm, 나는 ∅6이므로 지름 6 mm입니다. 다는 가와 같은 2-∅8 관통 지시를 받으므로 반지름은 8 ÷ 2 = 4 mm입니다.'
+  };
   function show(row) {
     const table = document.createElement('table');
     row.info.split(';').forEach((part, i) => {
@@ -244,6 +266,17 @@ if(pair){
       byId('aw-pair').textContent = row.w + '주 짝 응용 실습';
       byId('aw-pair').href = 'handout/class-w'+String(row.w).padStart(2,'0')+'.html';
     }
+    source.replaceChildren();
+    for(const node of [practice.querySelector('figure'),byId('aw-info'),byId('aw-ref')]){
+      const copy = node.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      source.append(copy);
+    }
+    review.open=false;
+    const more=make('details','');
+    more.append(make('summary','근거 보기'),make('p',reasons[row.w]));
+    review.replaceChildren(make('summary','같이 복습하자'),make('p',row.ask),more);
     if (updateActivities) updateActivities(row);
   }
   for (const row of rows) {
@@ -286,8 +319,7 @@ if(pair){
     script.src = location.protocol === 'file:' ? '../links/slide-activity.js' : 'https://hongyul67-cpu.github.io/links/slide-activity.js';
     script.onload = () => {
       const section = byId('slides'), stage = section.querySelector('.slide');
-      const source = make('div', ''); source.className = 'aw-stage-source';
-      stage.after(source);
+
       function refresh(row) {
         if (!section.isConnected) return;
         const prior = section.querySelector('.slide-activity-nav');
@@ -299,26 +331,6 @@ if(pair){
         path.searchParams.delete('w'); path.searchParams.delete('activity');
         path.searchParams.set('part',String(part)); path.hash='slides';
         const file = location.pathname.split('/').pop();
-        let refs = [];
-        if (file === 'start-condition.html') {
-          refs = [byId(row.w===2?'paperLog':'paperDevices')];
-          const notes = byId('assignment').querySelectorAll('fieldset > p');
-          if (part===2) refs.push(notes[0]);
-          if (part===5) refs.push(notes[1]);
-          if (part===6) refs.push(notes[2]);
-        }
-        if (file === 'transition-sheet.html') {
-          refs = [byId('assignment').querySelector('.chain'),byId('worksheet').querySelectorAll('table')[row.w===7?0:1]];
-        }
-        if (file === 'commissioning.html') refs = [byId('paperData')];
-        if (extraDeck) refs = [practice.querySelector('figure'),byId('aw-info'),byId('aw-ref')];
-        source.replaceChildren();
-        for (const node of refs.filter(Boolean)) {
-          const copy=node.cloneNode(true);
-          copy.removeAttribute('id');
-          copy.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
-          source.append(copy);
-        }
         const base=new URL('.',location.href);
         const resource=(label,relative)=>({label,url:new URL(relative,base).href});
         const assignment=new URL(path.href); assignment.hash='assignment';
@@ -331,7 +343,7 @@ if(pair){
           key:'automation/'+file+'/'+part, current:true, url:path.href,
           title:heading.textContent, source:[stage,source],
           questions:[prompt.textContent,'짝이 확인한 근거 · 위 그림이나 표에서 짚은 위치와 읽은 표기·값을 적으세요.'],
-          items,anchor:source,where:'afterend'
+          items,anchor:review,where:'afterend'
         });
       }
       const selectedPart = Number(new URLSearchParams(location.search).get('part'));
