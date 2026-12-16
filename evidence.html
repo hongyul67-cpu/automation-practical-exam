@@ -341,7 +341,7 @@ if(pair){
         ];
         window.SlideActivity.mount({
           key:'automation/'+file+'/'+part, current:true, url:path.href,
-          title:heading.textContent, source:[stage,source],
+          title:heading.textContent, source:[byId('aw-text'),source],
           questions:[prompt.textContent,'짝이 확인한 근거 · 위 그림이나 표에서 짚은 위치와 읽은 표기·값을 적으세요.'],
           items,anchor:review,where:'afterend'
         });
